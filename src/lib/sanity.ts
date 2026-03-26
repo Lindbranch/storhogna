@@ -11,17 +11,24 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
 const apiToken = process.env.SANITY_API_TOKEN
 
-if (!projectId) {
-  throw new Error('Missing NEXT_PUBLIC_SANITY_PROJECT_ID environment variable')
+// Create client only if projectId is configured and valid
+let client: ReturnType<typeof createClient> | null = null
+
+if (projectId && projectId !== 'your_project_id_here') {
+  try {
+    client = createClient({
+      projectId,
+      dataset,
+      apiVersion: '2025-03-26',
+      useCdn: true,
+      token: apiToken,
+    })
+  } catch (error) {
+    console.warn('Could not initialize Sanity client:', error)
+  }
 }
 
-export const client = createClient({
-  projectId,
-  dataset,
-  apiVersion: '2025-03-26',
-  useCdn: true,
-  token: apiToken,
-})
+export { client }
 
 /**
  * GROQ query to fetch the HouseProperty document with all nested data
@@ -155,8 +162,10 @@ const DEFAULT_HOUSE_PROPERTY: HouseProperty = {
  */
 export async function getHouseProperty(): Promise<HouseProperty> {
   try {
-    if (!projectId || projectId === 'your_project_id_here') {
-      console.warn('Sanity project ID not configured, using default data')
+    if (!projectId || projectId === 'your_project_id_here' || !client) {
+      console.warn(
+        'Sanity not configured. Using default data. Configure NEXT_PUBLIC_SANITY_PROJECT_ID to connect to CMS.'
+      )
       return DEFAULT_HOUSE_PROPERTY
     }
 

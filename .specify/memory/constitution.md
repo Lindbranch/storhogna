@@ -1,50 +1,97 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Storhogna House Constitution
+
+<!-- Sync Impact Report: Initial Creation (v1.0.0)
+  - NEW Constitution v0.0.0 → v1.0.0 (MINOR: initial project establishment)
+  - Core Principles (5): Photography-First Aesthetics, Mobile-First Design, Performance Above All, Content-Driven Architecture, Type Safety & Code Quality
+  - Section 2: Tech Stack (non-negotiable)
+  - Section 3: Architecture & Code Quality Standards
+  - Templates to update: plan-template.md, spec-template.md, tasks-template.md, checklist-template.md
+-->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Photography-First Aesthetics
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The website must make Storhogna look stunning. Photography is the hero—every page layout prioritizes high-quality imagery. Design aesthetic follows nature-inspired, minimal Scandinavian principles: clean whites, warm wood tones, muted greens. No clutter. Content must feel like an experience, not a transaction.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Mobile-First Design
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Many guests will browse on phones. Design and develop mobile interface first, then scale to desktop. All interactive elements must be thumb-friendly and readable at small viewports. Test on real devices before considering a feature "done."
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Performance Above All
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Speed is non-negotiable. Landing page must load without layout shift or loading spinners. Static pages render at build time wherever possible. Real-time data (availability, prices) loads asynchronously without blocking paint. Monitor and optimize Core Web Vitals continuously.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Content-Driven Architecture
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Sanity.io is the source of truth for all user-facing copy, photography, pricing, and house information. Components never contain hardcoded content. Marketing team can update copy, pricing, and photos without engineering involvement. Admin panel lives at `/studio`.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Type Safety & Code Quality
+
+TypeScript in strict mode everywhere. Zod validates all form inputs and API boundaries. Components are small, focused, and composable. Variable and function names must be meaningful—code should read like prose. Every Stripe webhook must be idempotent.
+
+## Tech Stack (Non-Negotiable)
+
+- **Framework**: Next.js with App Router and React Server Components
+- **Styling**: Tailwind CSS + shadcn/ui
+- **CMS**: Sanity.io (content, photos, pricing, house info)
+- **Database**: Supabase (Postgres) for bookings and availability
+- **Auth**: Supabase Auth for admin access
+- **Payments**: Stripe (SEK, Swedish cards)
+- **Email**: Resend for transactional emails (confirmations, reminders)
+- **Hosting**: Vercel
+
+## Architecture & Code Quality Standards
+
+### React Server Components & Static Generation
+
+- Prefer React Server Components by default. Use `use client` only when necessary (interactivity, browser APIs, state).
+- Generate static pages at build time wherever possible. Dynamic routes only for booking flow.
+- All booking logic lives in Next.js API routes or Server Actions.
+
+### Validation & Type Safety
+
+- Zod schemas for all form validation and API input validation.
+- TypeScript strict mode enforced.
+- No `any` types without documented justification.
+
+### Code Style
+
+- No inline styles—Tailwind classes only.
+- Components must be small, focused, and composable.
+- Meaningful variable and function names.
+- Single responsibility per function/component.
+
+### Data & Payments
+
+- Supabase Postgres is source of truth for availability and reservations.
+- Every Stripe webhook must be idempotent (safe to retry).
+- Transactional emails via Resend for confirmations, reminders, receipt.
+
+## Key Features
+
+1. Landing page with full-screen photo hero, house description, amenities
+2. Availability calendar with real-time booking
+3. Stripe-powered checkout with SEK pricing
+4. Booking confirmation emails via Resend
+5. Photo gallery managed via Sanity
+6. Guest info / FAQ page managed via Sanity
+7. Admin panel via Sanity Studio at /studio
+
+## Out of Scope (for now)
+
+- Multi-language support
+- Reviews/ratings system
+- Multiple properties
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other practices and is the canonical source for development standards.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**: Constitution changes require clear justification, documentation of rationale, and approval from project leadership. All PRs must verify compliance with active principles. Use this document as the reference for code review, architecture decisions, and feature scope.
+
+**Compliance Review**: Quarterly review of adherence to principles. Flag violations during code review—complexity and edge cases must be justified against stated principles.
+
+**Versioning**: Follow semantic versioning—MAJOR for principle removals/redefinitions, MINOR for new/expanded principles, PATCH for clarifications/wording.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-26 | **Last Amended**: 2026-03-26

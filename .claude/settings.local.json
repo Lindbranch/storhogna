@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pwsh -NoProfile -Command \".specify/scripts/powershell/create-new-feature.ps1 'Create the landing page with image-first design and clean aesthetic' -Json -ShortName 'landing-hero' 'Landing Page Hero'\")",
+      "Bash(/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell -NoProfile -Command \".specify/scripts/powershell/create-new-feature.ps1 'Create the landing page with image-first design and clean aesthetic' -Json -ShortName 'landing-hero' 'Landing Page Hero'\")",
+      "Bash(git checkout:*)",
+      "Bash(/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell -NoProfile -Command \".specify/scripts/powershell/setup-plan.ps1 -Json 2>&1\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npm create:*)",
+      "Bash(package.json:*)"
+    ]
+  }
+}

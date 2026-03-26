@@ -9,7 +9,16 @@
       "Bash(git commit:*)",
       "Bash(npm create:*)",
       "Bash(package.json:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(pwsh -Command './.specify/scripts/powershell/setup-plan.ps1 -Json')",
+      "Bash(ls -la c:/dev/storhogna/.eslintrc*)",
+      "Bash(grep -v \"^\\\\.$|^\\\\.\\\\.$\")",
+      "Bash(grep -i \"supabase/ssr\" c:/dev/storhogna/package*.json)",
+      "Bash(npm install:*)",
+      "Bash(find c:/dev/storhogna -name *constitution* -type f)",
+      "Bash(/speckit.tasks)",
+      "Bash(.specifyscriptspowershellcheck-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(powershell -File \"./.specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)"
     ]
   }
 }

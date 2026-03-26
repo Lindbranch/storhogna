@@ -68,18 +68,44 @@ TypeScript in strict mode everywhere. Zod validates all form inputs and API boun
 - Every Stripe webhook must be idempotent (safe to retry).
 - Transactional emails via Resend for confirmations, reminders, receipt.
 
+## MVP Scope & Feature Prioritization
+
+**Phase 1 (Current)**: Landing page and core booking infrastructure
+**Phase 2 (MVP)**: Guest booking flow + admin management
+- US1: Guest Views Availability Calendar
+- US2: Guest Books (form submission)
+- US3: Admin Views Bookings
+- US4: Admin Accepts Bookings
+- US5: Admin Denies Bookings
+
+**Phase 3 (Post-MVP)**: Calendar blocking and advanced features
+- US6: Admin Manages Calendar Availability
+
+**Phase 4+ (Future)**: Payments, analytics, multi-property
+
+## Testing Strategy (MVP)
+
+For MVP, focus testing on:
+- **E2E happy path**: Guest books → Admin accepts → Email sent
+- **Edge cases**: Date conflicts, form validation errors, network failures
+- **No exhaustive unit tests** — prioritize integration tests that validate the actual workflow
+- Manual testing on mobile devices (375px, 768px, 1440px) before each release
+
 ## Key Features
 
 1. Landing page with full-screen photo hero, house description, amenities
-2. Availability calendar with real-time booking
-3. Stripe-powered checkout with SEK pricing
-4. Booking confirmation emails via Resend
-5. Photo gallery managed via Sanity
-6. Guest info / FAQ page managed via Sanity
-7. Admin panel via Sanity Studio at /studio
+2. Availability calendar with real-time booking updates
+3. Guest booking form with email confirmation
+4. Admin dashboard: view, filter, accept/deny bookings
+5. Photo gallery and FAQ managed via Sanity
+6. Admin panel at Sanity Studio (/studio)
+7. Booking status lookup for guests (by ID + email)
 
-## Out of Scope (for now)
+## Out of Scope (MVP)
 
+- Payments/Stripe integration (booking = request, not charge)
+- Admin email notifications
+- Calendar blocking/maintenance dates
 - Multi-language support
 - Reviews/ratings system
 - Multiple properties

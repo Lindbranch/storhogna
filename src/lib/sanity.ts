@@ -107,29 +107,45 @@ const DEFAULT_HOUSE_PROPERTY: HouseProperty = {
   location: {
     address: 'Storhogna, Sweden',
     region: 'Jämtland, Sweden',
+    coordinates: {
+      _type: 'geopoint',
+      lat: 63.1234,
+      lng: 14.5678,
+    },
   },
   description:
-    'A stunning luxury villa nestled in the pristine Norwegian-Swedish border region. Wake up to breathtaking mountain views, immerse yourself in untouched nature, and experience true Nordic hospitality.',
+    'A stunning luxury villa nestled in the pristine Norwegian-Swedish border region. Wake up to breathtaking mountain views, immerse yourself in untouched nature, and experience true Nordic hospitality. Perfect for families and groups seeking an unforgettable escape from everyday life.',
   heroImage: {
     asset: {
-      _ref: 'image-placeholder',
-      url: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"%3E%3Crect fill="%238B9F8F" width="1920" height="1080"/%3E%3C/svg%3E',
+      _ref: 'image-landing',
+      url: '/images/landing.jpeg',
       width: 1920,
       height: 1080,
     },
-    alt: 'Storhogna house with mountain views',
+    alt: 'Storhogna house exterior with stunning mountain landscape',
+    caption: 'Welcome to Storhogna',
   },
   amenities: [
     {
       _key: 'kitchen',
       name: 'Modern Kitchen',
       description:
-        'Fully equipped with professional appliances, dishwasher, and views over the valley',
+        'Fully equipped with professional appliances, oversized island, and scenic valley views',
     },
     {
       _key: 'bedrooms',
       name: '4 Spacious Bedrooms',
-      description: 'Ensuite bathrooms with heated floors and premium linens throughout',
+      description: 'Ensuite bathrooms with heated floors, premium linens, and scenic views',
+    },
+    {
+      _key: 'sauna',
+      name: 'Finnish Sauna',
+      description: 'Traditional sauna with relaxation area and outdoor cooling deck',
+    },
+    {
+      _key: 'spa',
+      name: 'Outdoor Hot Tub',
+      description: 'Private heated spa with panoramic valley views; open year-round',
     },
     {
       _key: 'views',
@@ -137,12 +153,79 @@ const DEFAULT_HOUSE_PROPERTY: HouseProperty = {
       description: 'Panoramic vistas from every room; sunrise and sunset viewing deck',
     },
     {
-      _key: 'spa',
-      name: 'Outdoor Hot Tub',
-      description: 'Private heated spa with views of the valley; open year-round',
+      _key: 'porch',
+      name: 'Expansive Porch',
+      description: 'Multiple outdoor terraces for dining, relaxing, and entertaining guests',
     },
   ],
-  galleryImages: [],
+  galleryImages: [
+    {
+      _key: 'gallery-1',
+      asset: {
+        _ref: 'image-livingroom',
+        url: '/images/livingroom.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Spacious living room with floor-to-ceiling windows and mountain views',
+      caption: 'Main Living Area',
+    },
+    {
+      _key: 'gallery-2',
+      asset: {
+        _ref: 'image-kitchen',
+        url: '/images/kitchen.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Modern kitchen with stainless steel appliances and island seating',
+      caption: 'Chef\'s Kitchen',
+    },
+    {
+      _key: 'gallery-3',
+      asset: {
+        _ref: 'image-masterbedroom',
+        url: '/images/masterbedroom.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Luxurious master bedroom with mountain views and ensuite bathroom',
+      caption: 'Master Bedroom Suite',
+    },
+    {
+      _key: 'gallery-4',
+      asset: {
+        _ref: 'image-sauna',
+        url: '/images/Sauna.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Traditional Finnish sauna with wood paneling and relaxation area',
+      caption: 'Wellness Sauna',
+    },
+    {
+      _key: 'gallery-5',
+      asset: {
+        _ref: 'image-bathroom',
+        url: '/images/bathroom.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Spa-style bathroom with heated floors and premium fixtures',
+      caption: 'Luxury Bathroom',
+    },
+    {
+      _key: 'gallery-6',
+      asset: {
+        _ref: 'image-livingroom2',
+        url: '/images/livingroom2.jpg',
+        width: 1600,
+        height: 1067,
+      },
+      alt: 'Secondary living area with cozy fireplace and seating arrangement',
+      caption: 'Lounge Area',
+    },
+  ],
   pricingInfo: {
     currency: 'SEK',
     minPrice: 2500,
@@ -151,6 +234,17 @@ const DEFAULT_HOUSE_PROPERTY: HouseProperty = {
   },
   bookingUrl: 'https://booking.storhogna.com',
   ctaButtonText: 'Check Availability',
+  seo: {
+    metaDescription:
+      'Luxury villa in Jämtland, Sweden with stunning mountain views, modern amenities, and private spa facilities. Perfect for families and groups.',
+    ogImage: {
+      asset: {
+        _ref: 'image-landing',
+        url: '/images/landing.jpeg',
+      },
+      alt: 'Storhogna house with mountain views for social sharing',
+    },
+  },
   publishedAt: new Date().toISOString(),
 }
 

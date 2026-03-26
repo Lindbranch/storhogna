@@ -1,0 +1,406 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HouseProperty CMS Data Contract",
+  "description": "Contract defining the structure of house property data returned from Sanity CMS for the landing page",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "location",
+    "description",
+    "heroImage",
+    "amenities",
+    "galleryImages",
+    "pricingInfo",
+    "bookingUrl",
+    "ctaButtonText",
+    "publishedAt"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "Unique document ID in Sanity",
+      "example": "storhogna-house"
+    },
+    "name": {
+      "type": "string",
+      "description": "Property name",
+      "minLength": 3,
+      "maxLength": 100,
+      "example": "Storhogna House"
+    },
+    "location": {
+      "type": "object",
+      "description": "Geographic location information",
+      "required": ["address", "region"],
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Full street address",
+          "example": "Storhogna 1, 831 92 Östersund, Sweden"
+        },
+        "region": {
+          "type": "string",
+          "description": "Regional location",
+          "example": "Jämtland, Sweden"
+        },
+        "coordinates": {
+          "type": "object",
+          "description": "Optional GPS coordinates",
+          "properties": {
+            "_type": {
+              "type": "string",
+              "enum": ["geopoint"]
+            },
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lng": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "Compelling house overview (100-500 chars)",
+      "minLength": 100,
+      "maxLength": 500,
+      "example": "A stunning luxury villa nestled in the pristine Norwegian-Swedish border region. Wake up to breathtaking mountain views, immerse yourself in untouched nature, and experience true Nordic hospitality."
+    },
+    "heroImage": {
+      "type": "object",
+      "description": "Full-screen hero image",
+      "required": ["asset", "alt"],
+      "properties": {
+        "asset": {
+          "type": "object",
+          "description": "Image asset reference with URL",
+          "required": ["_ref", "url"],
+          "properties": {
+            "_ref": {
+              "type": "string",
+              "description": "Sanity image asset reference",
+              "example": "image-abc123-1920x1080-webp"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "CDN URL to image",
+              "example": "https://cdn.sanity.io/images/xyz/production/abc.webp"
+            },
+            "width": {
+              "type": "integer",
+              "description": "Image width in pixels",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "description": "Image height in pixels",
+              "minimum": 1
+            }
+          }
+        },
+        "alt": {
+          "type": "string",
+          "description": "Alt text for accessibility (WCAG: descriptive, min 10 chars)",
+          "minLength": 10,
+          "maxLength": 200,
+          "example": "Storhogna house exterior with stone facade overlooking mountain valley at sunset"
+        },
+        "caption": {
+          "type": "string",
+          "description": "Optional image caption",
+          "maxLength": 200
+        },
+        "lqip": {
+          "type": "string",
+          "description": "Low Quality Image Placeholder (blur data URL) for faster perceived load",
+          "example": "data:image/webp;base64,..."
+        }
+      }
+    },
+    "amenities": {
+      "type": "array",
+      "description": "Key amenities (4-8 items)",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["_key", "name", "description"],
+        "properties": {
+          "_key": {
+            "type": "string",
+            "description": "Unique key for array item",
+            "example": "kitchen"
+          },
+          "name": {
+            "type": "string",
+            "description": "Amenity name",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "Modern Kitchen"
+          },
+          "description": {
+            "type": "string",
+            "description": "1-2 sentence description",
+            "minLength": 1,
+            "maxLength": 150,
+            "example": "Fully equipped with professional appliances, dishwasher, and views over the valley"
+          },
+          "icon": {
+            "type": "object",
+            "description": "Optional icon or image",
+            "properties": {
+              "asset": {
+                "type": "object",
+                "properties": {
+                  "_ref": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              },
+              "alt": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "galleryImages": {
+      "type": "array",
+      "description": "Photo gallery preview images (4-12 items)",
+      "minItems": 4,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["_key", "asset", "alt"],
+        "properties": {
+          "_key": {
+            "type": "string",
+            "description": "Unique key for array item",
+            "example": "gallery-1"
+          },
+          "asset": {
+            "type": "object",
+            "description": "Image asset with URL and dimensions",
+            "required": ["_ref", "url"],
+            "properties": {
+              "_ref": {
+                "type": "string",
+                "description": "Sanity image asset reference"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "CDN URL to image"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "alt": {
+            "type": "string",
+            "description": "Alt text for accessibility",
+            "minLength": 5,
+            "maxLength": 200,
+            "example": "Living room with floor-to-ceiling windows and mountain views"
+          },
+          "caption": {
+            "type": "string",
+            "description": "Optional caption displayed with image",
+            "maxLength": 200
+          },
+          "lqip": {
+            "type": "string",
+            "description": "Blur placeholder for faster perceived load"
+          }
+        }
+      }
+    },
+    "pricingInfo": {
+      "type": "object",
+      "description": "Pricing information",
+      "required": ["currency", "minPrice", "maxPrice", "pricePerNight"],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "enum": ["SEK", "EUR", "USD"],
+          "description": "Currency code",
+          "example": "SEK"
+        },
+        "minPrice": {
+          "type": "number",
+          "description": "Minimum nightly rate",
+          "minimum": 0,
+          "example": 2500
+        },
+        "maxPrice": {
+          "type": "number",
+          "description": "Maximum nightly rate (peak season)",
+          "minimum": 0,
+          "example": 5000
+        },
+        "pricePerNight": {
+          "type": "number",
+          "description": "Default price shown on landing page",
+          "minimum": 0,
+          "example": 3500
+        }
+      }
+    },
+    "bookingUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to booking system or availability calendar",
+      "example": "https://booking.storhogna.com"
+    },
+    "ctaButtonText": {
+      "type": "string",
+      "description": "Call-to-action button text",
+      "maxLength": 30,
+      "example": "Check Availability"
+    },
+    "seo": {
+      "type": "object",
+      "description": "SEO metadata (optional)",
+      "properties": {
+        "metaDescription": {
+          "type": "string",
+          "description": "Meta description for search engines (max 160 chars)",
+          "maxLength": 160,
+          "example": "Luxury villa in Jämtland, Sweden with stunning mountain views and modern amenities."
+        },
+        "ogImage": {
+          "type": "object",
+          "description": "Open Graph image for social sharing (1200x630px recommended)",
+          "properties": {
+            "asset": {
+              "type": "object",
+              "properties": {
+                "_ref": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 publication timestamp",
+      "example": "2026-03-26T10:00:00Z"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "_id": "storhogna-house",
+      "name": "Storhogna House",
+      "location": {
+        "address": "Storhogna 1, 831 92 Östersund, Sweden",
+        "region": "Jämtland, Sweden",
+        "coordinates": {
+          "_type": "geopoint",
+          "lat": 63.1234,
+          "lng": 14.5678
+        }
+      },
+      "description": "A stunning luxury villa nestled in the pristine Norwegian-Swedish border region. Wake up to breathtaking mountain views, immerse yourself in untouched nature, and experience true Nordic hospitality. Perfect for families and groups seeking an unforgettable escape.",
+      "heroImage": {
+        "asset": {
+          "_ref": "image-xyz123-1920x1080-webp",
+          "url": "https://cdn.sanity.io/images/xyz123/production/abc456.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        "alt": "Storhogna house exterior with stone facade overlooking mountain valley during golden sunset",
+        "caption": "Welcome to Storhogna",
+        "lqip": "data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBIAAADwAQCdASpAA0AA..."
+      },
+      "amenities": [
+        {
+          "_key": "kitchen",
+          "name": "Modern Kitchen",
+          "description": "Fully equipped with professional appliances, dishwasher, and views over the valley",
+          "icon": {
+            "asset": {
+              "_ref": "image-kitchen",
+              "url": "https://cdn.sanity.io/images/xyz123/production/kitchen.svg"
+            },
+            "alt": "Kitchen icon"
+          }
+        },
+        {
+          "_key": "bedrooms",
+          "name": "4 Spacious Bedrooms",
+          "description": "Ensuite bathrooms with heated floors and premium linens throughout"
+        },
+        {
+          "_key": "views",
+          "name": "360° Mountain Views",
+          "description": "Panoramic vistas from every room; sunrise and sunset viewing deck"
+        },
+        {
+          "_key": "spa",
+          "name": "Outdoor Hot Tub",
+          "description": "Private heated spa with views of the valley; open year-round"
+        }
+      ],
+      "galleryImages": [
+        {
+          "_key": "gallery-1",
+          "asset": {
+            "_ref": "image-gallery-1",
+            "url": "https://cdn.sanity.io/images/xyz123/production/gallery-1.webp",
+            "width": 1600,
+            "height": 1067
+          },
+          "alt": "Living room with floor-to-ceiling windows and mountain views",
+          "caption": "Main living area",
+          "lqip": "data:image/webp;base64,..."
+        }
+      ],
+      "pricingInfo": {
+        "currency": "SEK",
+        "minPrice": 2500,
+        "maxPrice": 5000,
+        "pricePerNight": 3500
+      },
+      "bookingUrl": "https://booking.storhogna.com",
+      "ctaButtonText": "Check Availability",
+      "seo": {
+        "metaDescription": "Luxury villa in Jämtland, Sweden. Stunning mountain views, modern amenities, perfect for groups and families.",
+        "ogImage": {
+          "asset": {
+            "_ref": "image-og",
+            "url": "https://cdn.sanity.io/images/xyz123/production/og-image.jpg"
+          }
+        }
+      },
+      "publishedAt": "2026-03-26T10:00:00Z"
+    }
+  ]
+}
